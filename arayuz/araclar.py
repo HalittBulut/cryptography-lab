@@ -184,3 +184,7 @@ class Sekme(ttk.Frame):
 
     def calistir(self) -> None:
         self.uygulama.sekmeyi_yenile(self)
+
+    def guncel_mi(self) -> bool:
+        """Ekrandaki sonuç şu anki cisim ve S-kutusuna mı ait? Değilse tıklama ve çizim yapılmaz."""
+        return self in self.uygulama.guncel

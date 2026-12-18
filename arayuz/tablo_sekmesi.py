@@ -42,17 +42,22 @@ class TabloSekmesi(Sekme):
         self.uzerinde.configure(text="Hesabını görmek için bir hücreye tıkla.")
         self.matris.ciz(tablo, en_buyuk)
         # Başlangıçta, [0][0] dışındaki en büyük değerli hücreyi göster.
+        self.uygulama.guncel.add(self)   # hücre gösterimi güncel veriyle çalışsın
         n = len(tablo)
         i, j = max(((i, j) for i in range(n) for j in range(n) if i or j), key=lambda h: abs(tablo[h[0]][h[1]]))
         self.hucre_goster(i, j)
 
     def hucre_goster(self, i: int, j: int) -> None:
+        if not self.guncel_mi():
+            return
         baslik, satirlar, sayilan = self.adimlar(self.uygulama.sbox_al().tablo, i, j)
         self.matris.sec(i, j)
         self.hucre_baslik.configure(text=baslik)
         self.hucre_tablosu.doldur(satirlar, ["iyi" if s else "" for s in sayilan])
 
     def uzerine_gelindi(self, i: int, j: int) -> None:
+        if not self.guncel_mi():
+            return
         yaz = self.uygulama.cisim.onaltilik
         self.uzerinde.configure(text=f"[{yaz(i)}][{yaz(j)}] = {self.matris.matris[i][j]}   (hesabı için tıkla)")
 

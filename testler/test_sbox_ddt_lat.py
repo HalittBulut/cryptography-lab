@@ -20,7 +20,7 @@ class SboxTesti(unittest.TestCase):
                      ("2x", "2*x", "x*2", "0x2 x", "0b10*x", "-2*x", "2 * -x", "x+3x", "g x", "gx", "xg", "02x"),
                      ("3(x+1)", "3*x - 3"),
                      ("xx", "x^2", "x x"),
-                     ("(x^2)^3", "x^6", "x*x^5")):
+                     ("(x^2)^3", "x^6", "x*x^5", "x^+6", "x^(+6)")):
             for ifade in grup:
                 self.assertEqual(self.tablo(ifade), self.tablo(grup[0]), ifade)
 

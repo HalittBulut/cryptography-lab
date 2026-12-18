@@ -68,7 +68,7 @@ class SboxSekmesi(Sekme):
         t = self.sema
         t.delete("all")
         secili = self.tablo.agac.selection()
-        if not secili or self.uygulama.sbox is None:
+        if not secili or not self.guncel_mi():
             return
         c, s = self.uygulama.cisim, self.uygulama.sbox
         x = self.tablo.agac.index(secili[0])

@@ -118,7 +118,7 @@ class Hesaplayici:
         if parantez:
             self.al()
         negatif = self.siradaki() == "-"
-        if negatif:
+        if self.siradaki() in ("+", "-"):
             self.al()
         sayi = self.al()
         if not sayi[0].isdigit():

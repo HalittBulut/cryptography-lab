@@ -30,6 +30,8 @@ def mod(a: int, p: int) -> int:
 
 def bol(a: int, p: int) -> int:
     """a polinomunun p'ye bölümünden çıkan bölüm."""
+    if p <= 0:
+        raise ValueError("Bölen sıfır olamaz.")
     bolum = 0
     while derece(a) >= derece(p):
         fark = derece(a) - derece(p)

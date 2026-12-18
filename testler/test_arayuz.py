@@ -61,6 +61,23 @@ class ArayuzTesti(unittest.TestCase):
         self.ac(self.lat)
         self.assertIn("= -8 ", self.lat.hucre_baslik.cget("text"))
 
+    def test_buyuk_derecede_dogru_hata(self):
+        self.u.polinom_ayarla(12, "x^12+1")
+        self.assertIn("en fazla 10", self.hata())
+        self.assertFalse(self.u.neden_dugmesi.winfo_ismapped())
+
+    def test_eski_tabloya_tiklamak_cokertmez(self):
+        # DDT çizildikten sonra S-kutusu bozulursa, görünmeyen eski tabloya gelen olaylar yok sayılmalı.
+        self.ac(self.ddt)
+        self.ac(self.sbox)
+        self.sbox.ornek("x^^")
+        self.u.polinom_ayarla(4, "x^4+1")
+        for sekme in (self.ddt, self.lat):
+            sekme.hucre_goster(1, 1)
+            sekme.uzerine_gelindi(1, 1)
+        self.u.sekmeler[2].hucre_goster(0, 0)
+        self.sbox.sema_ciz()
+
     def test_hatadan_sonra_eski_sonuc_kalmaz(self):
         self.ac(self.carpim)
         degistir(self.carpim.a, "x^9")

@@ -10,7 +10,7 @@ dayanıklılığını ölçen bir masaüstü uygulaması.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok%20(standart%20k%C3%BCt%C3%BCphane)-blue)
-![Testler](https://img.shields.io/badge/testler-37-success)
+![Testler](https://img.shields.io/badge/testler-39-success)
 
 <img src="docs/screenshots/s-kutusu.png" alt="S-kutusu sekmesi: S(x) = x^-1 tablosu ve bit şeması" width="900">
 
@@ -78,7 +78,7 @@ Doğrusalsızlık = N/2 − en büyük |LAT|.
 | GF(2⁴), x⁴+x+1 | x⁻¹ | 4 | 4 |
 | GF(2⁸), AES polinomu | x⁻¹ | 4 | 112 |
 
-DDT ve LAT 2^m × 2^m boyutunda olduğundan m en fazla 10'dur.
+DDT ve LAT 2^m × 2^m boyutunda olduğundan m en fazla 10'dur; daha büyük bir değer açık bir hata mesajıyla reddedilir.
 
 ### Kullanılan teknolojiler
 
@@ -110,14 +110,14 @@ python -m algoritmalar.rabin    # cisim, carpim, matris, sbox, ddt, lat
 python -m unittest discover -s testler -t .
 ```
 
-37 test; şunları kapsar:
+39 test; şunları kapsar:
 
 - Cisim üretimi, ters ve çarpım; hatalı ve sınır dışı girdilerin reddedilmesi
 - Matris çarpımı ve AES MixColumns örneği (`DB 13 53 45` → `8E 4D A1 BC`)
 - S-kutusu ifade çözümleyicisi: aynı fonksiyonun farklı yazımları aynı tabloyu vermeli
 - Walsh-Hadamard ile hesaplanan LAT'ın hücre hücre sayımla aynı çıkması
 - PRESENT şifresinin S-kutusu ve AES cismindeki ters alma için bilinen değerler
-- Arayüz: her sekmenin üç hazır cisimde hatasız açılması ve hata durumları
+- Arayüz: her sekmenin üç hazır cisimde hatasız açılması, hata durumları ve hatalı girdiden sonra eski tablolara tıklamanın programı çökertmemesi
 
 ### Proje yapısı
 

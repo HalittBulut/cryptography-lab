@@ -47,9 +47,12 @@ class MatrisSekmesi(Sekme):
         self.A, self.B = (matris_oku(k.get("1.0", tk.END), c.m, ad) for k, ad in zip(self.kutular, "AB"))
         sonuc = matris_carp(self.A, self.B, c.p)
         self.c_matrisi.ciz(sonuc, 0, yazdir=c.onaltilik, hucre=58)
+        self.uygulama.guncel.add(self)
         self.hucre_goster(0, 0)
 
     def hucre_goster(self, i: int, j: int) -> None:
+        if not self.guncel_mi():
+            return
         c = self.uygulama.cisim
         adimlar = hucre_adimlari(self.A, self.B, i, j, c.p)
         self.c_matrisi.sec(i, j)

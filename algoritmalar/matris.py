@@ -54,7 +54,7 @@ def matris_oku(metin: str, m: int, ad: str) -> Matris:
         if not satir.strip():
             continue
         # "x^2 + 1" gibi boşluklu yazılan polinomu tek eleman say
-        satir = re.sub(r"\s*\+\s*", "+", satir.strip())
+        satir = re.sub(r"\s*([+^])\s*", r"\1", satir.strip())
         if re.search(r"[,;]\s*[,;]", satir):
             raise ValueError(f"{ad} matrisi, {len(matris) + 1}. satır: iki virgül arasında eleman eksik.")
         elemanlar = []

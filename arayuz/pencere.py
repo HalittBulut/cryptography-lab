@@ -3,7 +3,7 @@
 import tkinter as tk
 from tkinter import ttk
 
-from algoritmalar.cisim import GF2m
+from algoritmalar.cisim import MAKS_M, GF2m
 from algoritmalar.polinom import cisim_polinomu_oku, derece, metne_cevir
 from algoritmalar.rabin import indirgenemez_mi
 from algoritmalar.sbox import SKutusu, sbox_olustur
@@ -100,6 +100,8 @@ class Uygulama:
         if derece(p) != int(m):
             raise ValueError(f"m = {int(m)} yazdın ama {metne_cevir(p)[:80]} polinomunun derecesi {max(derece(p), 0)}. "
                              "İkisi aynı olmalı.")
+        if int(m) > MAKS_M:   # önce bu: "Nedenini göster" düğmesi yanlış hataya çıkmasın
+            raise ValueError(f"m en fazla {MAKS_M} olabilir; DDT ve LAT 2^m x 2^m büyüdüğü için daha büyüğü çok yavaşlar.")
         if not indirgenemez_mi(p):
             degistir(self.rabin.f, metin)
             self.indirgenebilir = True
@@ -137,6 +139,7 @@ class Uygulama:
         try:
             sekme.yenile()
         except ValueError as hata:
+            self.guncel.discard(sekme)
             sekme.temizle()
             self.hata_goster(str(hata))
         else:

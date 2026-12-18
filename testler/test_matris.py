@@ -29,7 +29,7 @@ class MatrisTesti(unittest.TestCase):
                 self.assertEqual(hucre_adimlari(MIX, TERS_MIX, i, j, AES)[-1].toplam, c[i][j])
 
     def test_okuma(self):
-        self.assertEqual(matris_oku("x^2 + 1, 0x3\n\n 0b10 7 ", 3, "A"), [[5, 3], [2, 7]])
+        self.assertEqual(matris_oku("x ^ 2 + 1, 0x3\n\n 0b10 7 ", 3, "A"), [[5, 3], [2, 7]])
         for metin in ("", "1,,2", "1, ,2", "1 2\n3", "8 1", "1 y", "-1"):
             with self.assertRaises(ValueError, msg=metin):
                 matris_oku(metin, 3, "A")
