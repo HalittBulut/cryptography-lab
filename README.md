@@ -10,7 +10,7 @@ dayanıklılığını ölçen bir masaüstü uygulaması.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok%20(standart%20k%C3%BCt%C3%BCphane)-blue)
-![Testler](https://img.shields.io/badge/testler-39-success)
+![Testler](https://img.shields.io/badge/testler-56-success)
 
 <img src="docs/screenshots/s-kutusu.png" alt="S-kutusu sekmesi: S(x) = x^-1 tablosu ve bit şeması" width="900">
 
@@ -34,11 +34,14 @@ oluşturan adımlar yan tabloda listelenir.
 
 - **GF(2^m) elemanları:** üreteç, her elemanın üreteç kuvveti ve tersi; polinomun ilkel olup olmadığı
 - **Eleman çarpımı:** kaydır ve topla yöntemi, her biti adım adım
-- **Matris çarpımı:** GF(2^m) üzerinde satır × sütun; AES MixColumns örneği tek tıkla yüklenir
+- **Matris çarpımı:** GF(2^m) üzerinde satır × sütun, her hücrenin hesabı adım adım
 - **Rabin indirgenemezlik testi:** indirgenebilir polinomun çarpanlarını da gösterir, 256. dereceye kadar
 - **S-kutusu:** `+ - * ^`, negatif üs, `ters(...)`, üreteç `g` ve parantez destekleyen ifade çözümleyici; birebirlik kontrolü
 - **DDT ve LAT:** en büyük değer, en olası fark olasılığı ve doğrusalsızlık; renkli ısı tablosu
-- **Hazır cisimler:** GF(2³), GF(2⁴) ve AES'in GF(2⁸) cismi
+- **S-kutusu karşılaştırma:** en fazla 8 fonksiyonun kutusunu yan yana ölçer, en dayanıklısını gösterir
+- **Hazır polinom listesi:** seçilen m için bütün indirgenemez polinomlar; GF(2³) ve GF(2⁴) tek tıkla açılır
+- **Türkçe ve İngilizce arayüz:** dil, girdiler kaybolmadan değiştirilir
+- **Yeni başlayanlar için:** başlangıç sekmesi, sözlük, basit anlatım ve adım adım gösterme
 - **Bağımlılıksız:** yalnızca Python standart kütüphanesi ve Tkinter
 
 ### Ekran görüntüleri
@@ -47,9 +50,13 @@ oluşturan adımlar yan tabloda listelenir.
 |---|---|
 | <img src="docs/screenshots/ddt.png" alt="DDT sekmesi" width="440"> | <img src="docs/screenshots/lat.png" alt="LAT sekmesi" width="440"> |
 
-| Rabin testi | AES MixColumns |
+| Rabin testi | S-kutusu karşılaştırma |
 |---|---|
-| <img src="docs/screenshots/rabin.png" alt="Rabin testi: x^4+x^2+1 indirgenebilir" width="440"> | <img src="docs/screenshots/matris-aes.png" alt="AES MixColumns örneği" width="440"> |
+| <img src="docs/screenshots/rabin.png" alt="Rabin testi: x^4+x^2+1 indirgenebilir" width="440"> | <img src="docs/screenshots/karsilastirma.png" alt="Karşılaştırma sekmesi" width="440"> |
+
+| Başlangıç sekmesi |
+|---|
+| <img src="docs/screenshots/baslangic.png" alt="Başlangıç sekmesi: adımlar ve sözlük" width="440"> |
 
 ### Matematiksel ve teknik kapsam
 
@@ -101,7 +108,7 @@ Windows'ta `calistir.bat` dosyasına çift tıklamak da yeterlidir.
 Tek bir algoritmayı küçük bir örnekle komut satırında çalıştırmak için:
 
 ```bash
-python -m algoritmalar.rabin    # cisim, carpim, matris, sbox, ddt, lat
+python -m algoritmalar.rabin    # cisim, carpim, matris, sbox, ddt, lat, karsilastir
 ```
 
 ### Testler
@@ -110,14 +117,15 @@ python -m algoritmalar.rabin    # cisim, carpim, matris, sbox, ddt, lat
 python -m unittest discover -s testler -t .
 ```
 
-39 test; şunları kapsar:
+56 test; şunları kapsar:
 
 - Cisim üretimi, ters ve çarpım; hatalı ve sınır dışı girdilerin reddedilmesi
 - Matris çarpımı ve AES MixColumns örneği (`DB 13 53 45` → `8E 4D A1 BC`)
 - S-kutusu ifade çözümleyicisi: aynı fonksiyonun farklı yazımları aynı tabloyu vermeli
 - Walsh-Hadamard ile hesaplanan LAT'ın hücre hücre sayımla aynı çıkması
 - PRESENT şifresinin S-kutusu ve AES cismindeki ters alma için bilinen değerler
-- Arayüz: her sekmenin üç hazır cisimde hatasız açılması, hata durumları ve hatalı girdiden sonra eski tablolara tıklamanın programı çökertmemesi
+- Arayüz metinlerinin İngilizce karşılıklarının eksiksiz olması
+- Arayüz: her sekmenin farklı cisimlerde hatasız açılması, hata durumları ve hatalı girdiden sonra eski tablolara tıklamanın programı çökertmemesi
 
 ### Proje yapısı
 
@@ -133,7 +141,8 @@ cryptography-lab/
 │   ├── rabin.py            # Rabin indirgenemezlik testi
 │   ├── sbox.py             # ifade çözümleyici ve S-kutusu
 │   ├── ddt.py              # fark dağılım tablosu
-│   └── lat.py              # doğrusal yaklaşım tablosu, Walsh-Hadamard
+│   ├── lat.py              # doğrusal yaklaşım tablosu, Walsh-Hadamard
+│   └── karsilastir.py      # S-kutularını yan yana ölçme
 ├── arayuz/                 # Tkinter sekmeleri; yalnızca algoritmaları çağırıp sonucu gösterir
 ├── testler/                # unittest testleri
 └── docs/screenshots/       # README görselleri
