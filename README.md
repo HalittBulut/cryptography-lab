@@ -148,6 +148,9 @@ cryptography-lab/
 └── docs/screenshots/       # README görselleri
 ```
 
-### Geliştirici
+### Katkıda bulunanlar
 
-Tek kişilik proje. Tasarım, algoritmalar, arayüz ve testler: **Halit Bulut** ([@HalittBulut](https://github.com/HalittBulut)).
+Bu proje, ders kapsamında [A grubunun Java](https://github.com/mkurtpehlivanoglu/kou-infosec-crypto/tree/kriptografi_a_grubu) ve [B grubunun Python](https://github.com/mkurtpehlivanoglu/kou-infosec-crypto/tree/grup-b) ile
+yazdığı çalışmaların tek bir Python projesinde ve ortak bir arayüzde birleştirilmiş halidir.
+
+Birleştirme ve geliştirme: **Halit Bulut** ([@HalittBulut](https://github.com/HalittBulut)).
